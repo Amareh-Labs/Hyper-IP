@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Hyper IP Locator",
+  "version": "1.7",
+  "description": "نمایش سریع آی‌پی، لوکیشن و پرچم کشور با طراحی مدرن HyperOS",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.cloudflare.com/*",
+    "https://ipapi.co/*",
+    "https://flagcdn.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "باز کردن سریع ابزار آی‌پی یاب"
+    }
+  }
+}

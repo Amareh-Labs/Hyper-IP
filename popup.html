@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyper IP</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <div class="container">
+        <!-- هدر افزونه -->
+        <div class="header">
+            <div class="controls">
+                <button class="btn-icon liquid-btn" id="theme-toggle"><span class="dot"></span></button>
+                <button class="btn-text liquid-btn" id="lang-toggle">EN</button>
+                <button class="btn-icon liquid-btn" id="refresh-btn">
+                    <svg class="refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </button>
+            </div>
+            <div class="brand">
+                <span class="brand-text" id="text-brand">Hyper IP</span>
+                <svg id="main-logo" class="main-logo spinning-logo" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="url(#logoGrad)" stroke-width="2.5"/>
+                    <path d="M12 2a10 10 0 0 1 10 10" stroke="#00ff66" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="4" fill="#00ff66"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1b3a1e"/>
+                            <stop offset="100%" stop-color="#000000"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+
+        <!-- بخش متقارن جدید: کادر پینگ | پرچم | کادر تاریخچه -->
+        <div class="dynamic-row">
+            <!-- کادر پینگ (سمت چپ پرچم) -->
+            <div class="side-box liquid-card" id="ping-box">
+                <span class="side-title" id="text-ping-title">پینگ</span>
+                <span class="side-value" id="ping-value">...</span>
+                <span class="ping-dot" id="ping-dot"></span>
+            </div>
+
+            <!-- دایره پرچم مرکز -->
+            <div class="flag-wrapper">
+                <div class="flag-circle">
+                    <img id="flag" src="" alt="Flag" style="width:100%; height:100%; object-fit:cover; display:none;">
+                </div>
+            </div>
+
+            <!-- کادر تاریخچه مینی‌مال (سمت راست پرچم) -->
+            <div class="side-box liquid-card" id="history-toggle-box">
+                <span class="side-title" id="text-hist-box-title">تاریخچه</span>
+                <div class="history-dots" id="history-mini-dots">
+                    <!-- دایره‌های کوچک پرچم‌های اخیر در اینجا جنریت می‌شوند -->
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش اطلاعات آی‌پی -->
+        <div class="ip-section">
+            <p class="label-text" id="text-ip-label">آدرس آی‌پی شما</p>
+            <div class="ip-container liquid-btn" id="ip-click-zone">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="copy-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span class="ip-text" id="ip">0.0.0.0</span>
+            </div>
+            <div class="toast-container">
+                <span id="copy-toast" class="toast hidden">کپی شد!</span>
+            </div>
+        </div>
+
+        <!-- گرید کارت‌های کشور و شهر -->
+        <div class="info-grid">
+            <div class="info-card liquid-card">
+                <span class="card-title" id="text-country-label">کشور</span>
+                <span class="card-value" id="country">-</span>
+            </div>
+            <div class="info-card liquid-card">
+                <span class="card-title" id="text-location-label">شهر و منطقه</span>
+                <span class="card-value" id="location">-</span>
+            </div>
+        </div>
+
+        <!-- پنل کشویی بازشونده تاریخچه (کاملاً تمیز و بدون خراب کردن ابعاد) -->
+        <div id="history-panel" class="history-panel hidden">
+            <div class="history-header">
+                <span id="text-history-title">آی‌پی‌های اخیر</span>
+                <button id="clear-history" class="clear-btn">پاک کردن</button>
+            </div>
+            <ul id="history-list"></ul>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
